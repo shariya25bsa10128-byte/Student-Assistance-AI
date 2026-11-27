@@ -30,11 +30,12 @@ const getCookie = (name) => {
 // AXIOS CONFIGURATION
 // ============================================
 
-const api = axios.create({
-  baseURL: "http://localhost:8000",
-  timeout: 180000,
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
-  // Automatically send authentication cookies.
+const api = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 180000,
   withCredentials: true,
 });
 
