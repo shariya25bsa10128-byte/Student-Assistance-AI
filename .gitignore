@@ -1,0 +1,46 @@
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Python
+**/venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Private documents
+backend/uploads/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+
+# Database backups
+backups/
+*.backup
+*.dump
+
+auth-test-cookies.txt
+cookies.txt
+backend/chroma_db/
+backend/.chroma/
+
+# Authentication test files
+auth-test-cookies.txt
+cookies.txt
+
+# Local vector database
+backend/chroma_db/
+backend/.chroma/
+
+# Local uploads and data
+backend/uploads/

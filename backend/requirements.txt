@@ -1,0 +1,33 @@
+
+# Core backend
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+pydantic-settings
+
+# Database
+sqlalchemy
+psycopg[binary]
+alembic
+
+# AI and RAG
+langchain
+langgraph
+langchain-community
+langchain-openai
+langchain-google-genai
+chromadb
+sentence-transformers
+
+# Document processing
+pymupdf
+
+# Authentication
+PyJWT
+passlib[bcrypt]
+email-validator
+
+# Testing
+pytest
+httpx
