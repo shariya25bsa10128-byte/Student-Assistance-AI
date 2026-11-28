@@ -1,6 +1,4 @@
 
-import chromadb
-
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +16,9 @@ def get_chroma_client():
     global _chroma_client
 
     if _chroma_client is None:
+        # Import ChromaDB only when vector storage is needed.
+        import chromadb
+
         database_path = Path(settings.CHROMA_DB_DIR)
         database_path.mkdir(parents=True, exist_ok=True)
 
@@ -54,6 +55,8 @@ def _validate_embedding(
     embedding: list[float],
     field_name: str = "Embedding"
 ):
+    import math
+
     if not isinstance(embedding, list) or not embedding:
         raise ValueError(f"{field_name} cannot be empty.")
 
@@ -61,7 +64,7 @@ def _validate_embedding(
         if (
             isinstance(value, bool)
             or not isinstance(value, (int, float))
-            or not __import__("math").isfinite(value)
+            or not math.isfinite(value)
         ):
             raise ValueError(
                 f"{field_name} contains an invalid numeric value."
@@ -106,7 +109,10 @@ def store_document_chunks(
         if not isinstance(chunk, dict):
             raise ValueError("Invalid chunk format.")
 
-        if not isinstance(chunk.get("text"), str) or not chunk["text"].strip():
+        if (
+            not isinstance(chunk.get("text"), str)
+            or not chunk["text"].strip()
+        ):
             raise ValueError("Chunk text cannot be empty.")
 
         metadata = chunk.get("metadata")
