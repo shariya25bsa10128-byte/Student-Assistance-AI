@@ -31,3 +31,4 @@ email-validator
 # Testing
 pytest
 httpx
+slowapi
